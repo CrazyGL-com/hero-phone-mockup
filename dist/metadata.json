@@ -1,0 +1,388 @@
+{
+	"name": "Vertical Phone Screenshot With 3D Depth",
+	"slug": "phone-mockup",
+	"version": 1,
+	"description": "A mobile screenshot floats inside a realistic 3D phone mockup. The phone rotates with the cursor and the screen pulses with subtle app glow. Perfect for app launch pages.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"three",
+		"3d",
+		"phone",
+		"iphone",
+		"mockup",
+		"mobile",
+		"app",
+		"screenshot",
+		"saas",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"poster": "/images/heroes/phone-mockup.png",
+	"install": {
+		"package": "@crazygl/hero-phone-mockup"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsImages": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Built for thumbs.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Your app, beautifully framed.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>One-tap onboarding.</h2><p>The fastest way to show your mobile app on the web.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Studio-lit.</h2><p>Real PBR materials, soft shadows, and a screen that pulses like the app is alive.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Your app, beautifully framed.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Screenshot",
+				"fields": [
+					{
+						"id": "screenshot",
+						"label": "Screenshot",
+						"type": "media",
+						"default": "https://crazygl.com/samples/screenshot-phone-dark-A.avif",
+						"description": "A vertical screenshot of your app. 9:19.5 (iPhone) crops cleanest."
+					},
+					{
+						"id": "screenBrightness",
+						"label": "Screen brightness",
+						"type": "slider",
+						"default": 0.55,
+						"min": 0,
+						"max": 1.2,
+						"step": 0.01,
+						"description": "How strongly the screen self-illuminates (emissive boost)."
+					}
+				]
+			},
+			{
+				"label": "Phone",
+				"fields": [
+					{
+						"id": "useGlbMaterials",
+						"label": "Use GLB materials",
+						"type": "toggle",
+						"default": true,
+						"description": "Keep the authored PBR materials from the GLB (metallic finish, fine details). Turn off to fully override color, metalness, and roughness."
+					},
+					{
+						"id": "bodyTint",
+						"label": "Body tint",
+						"type": "color",
+						"default": "#ffffff",
+						"description": "Multiplicative tint applied over the GLB's body color. White = no tint. Try red, blue, gold for color variants.",
+						"showWhen": {
+							"useGlbMaterials": true
+						}
+					},
+					{
+						"id": "phoneColor",
+						"label": "Phone color",
+						"type": "color",
+						"default": "#1a1d24",
+						"description": "Fully replaces the body color when GLB materials are disabled.",
+						"showWhen": {
+							"useGlbMaterials": false
+						}
+					},
+					{
+						"id": "frameMetalness",
+						"label": "Frame metalness",
+						"type": "slider",
+						"default": 0.9,
+						"min": 0,
+						"max": 1,
+						"step": 0.01,
+						"showWhen": {
+							"useGlbMaterials": false
+						}
+					},
+					{
+						"id": "frameRoughness",
+						"label": "Frame roughness",
+						"type": "slider",
+						"default": 0.3,
+						"min": 0.05,
+						"max": 0.8,
+						"step": 0.01,
+						"showWhen": {
+							"useGlbMaterials": false
+						}
+					},
+					{
+						"id": "phoneScale",
+						"label": "Phone size",
+						"type": "slider",
+						"default": 0.75,
+						"min": 0.5,
+						"max": 1.5,
+						"step": 0.01
+					}
+				]
+			},
+			{
+				"label": "Motion",
+				"fields": [
+					{
+						"id": "pointerRotation",
+						"label": "Pointer rotation",
+						"type": "slider",
+						"default": 0.7,
+						"min": 0,
+						"max": 1,
+						"step": 0.01,
+						"description": "How strongly the phone follows the cursor."
+					},
+					{
+						"id": "appGlowPulse",
+						"label": "App glow pulse",
+						"type": "slider",
+						"default": 0.1,
+						"min": 0,
+						"max": 0.3,
+						"step": 0.005,
+						"description": "Subtle screen brightness pulse — reads as 'the app is alive'."
+					}
+				]
+			},
+			{
+				"label": "Background",
+				"fields": [
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false,
+						"description": "Hide the page background so the hero blends with the page."
+					},
+					{
+						"id": "bgColor1",
+						"label": "Background inner color",
+						"type": "color",
+						"default": "#0a0c14",
+						"description": "Inner color of the radial gradient background.",
+						"showWhen": {
+							"transparentBackground": false
+						}
+					},
+					{
+						"id": "bgColor2",
+						"label": "Background outer color",
+						"type": "color",
+						"default": "#02030a",
+						"description": "Outer color of the radial gradient background.",
+						"showWhen": {
+							"transparentBackground": false
+						}
+					}
+				]
+			},
+			{
+				"label": "Lighting",
+				"fields": [
+					{
+						"id": "keyColor",
+						"label": "Key light",
+						"type": "color",
+						"default": "#ffffff"
+					},
+					{
+						"id": "fillColor",
+						"label": "Fill light",
+						"type": "color",
+						"default": "#ffb98a"
+					},
+					{
+						"id": "backColor",
+						"label": "Back light",
+						"type": "color",
+						"default": "#9bbeff"
+					},
+					{
+						"id": "envIntensity",
+						"label": "Studio reflection",
+						"type": "slider",
+						"default": 1.0,
+						"min": 0,
+						"max": 3,
+						"step": 0.01
+					}
+				]
+			},
+			{
+				"label": "Layout",
+				"fields": [
+					{
+						"id": "contentAlign",
+						"label": "Content alignment",
+						"type": "select",
+						"default": "start",
+						"options": [
+							{
+								"label": "Start",
+								"value": "start"
+							},
+							{
+								"label": "Center",
+								"value": "center"
+							},
+							{
+								"label": "End",
+								"value": "end"
+							}
+						]
+					},
+					{
+						"id": "phoneOffsetX",
+						"label": "Phone X offset",
+						"type": "slider",
+						"default": 0.35,
+						"min": -1,
+						"max": 1,
+						"step": 0.01,
+						"description": "Push the phone left (-) or right (+) of center."
+					},
+					{
+						"id": "phoneOffsetY",
+						"label": "Phone Y offset",
+						"type": "slider",
+						"default": 0,
+						"min": -1,
+						"max": 1,
+						"step": 0.01,
+						"description": "Push the phone down (-) or up (+) from center."
+					},
+					{
+						"id": "heroHeight",
+						"label": "Hero height",
+						"type": "slider",
+						"default": 760,
+						"min": 480,
+						"max": 1080,
+						"step": 10,
+						"unit": "px"
+					},
+					{
+						"id": "paddingX",
+						"label": "Horizontal padding",
+						"type": "slider",
+						"default": 64,
+						"min": 0,
+						"max": 160,
+						"step": 4,
+						"unit": "px"
+					},
+					{
+						"id": "paddingY",
+						"label": "Vertical padding",
+						"type": "slider",
+						"default": 48,
+						"min": 0,
+						"max": 160,
+						"step": 4,
+						"unit": "px"
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
